@@ -1,487 +1,1414 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="thigre — Cacau em sua forma mais pura, íntegra e ancestral." />
-  <title>thigre — Cultura do Cacau</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Thigre — chocolates especiais, nibs de cacau e cacau 100% puro, cultivados em Maraú, Bahia.">
+  <meta name="theme-color" content="#2f4738">
+  <title>thigre — Cacau artesanal</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
-  <link rel="stylesheet" href="./variables.css" />
+  <style>
+    :root{
+      --terra:#a95136;
+      --verde:#68703d;
+      --amarelo:#c88a2e;
+      --marrom:#4a3428;
+      --creme:#f4f0e5;
+      --creme-2:#ebe4d5;
+      --texto:#302820;
+      --verde-escuro:#2f4738;
+      --borda:rgba(48,40,32,.16);
+      --sombra:0 18px 45px rgba(42,32,23,.13);
+      --raio:2px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--texto);
+      background:var(--creme);
+      font-family:Arial, Helvetica, sans-serif;
+      line-height:1.5;
+    }
+    button,input,select{font:inherit}
+    button{cursor:pointer}
+    a{color:inherit}
+
+    /* HEADER */
+    header{
+      background:#f8f5ec;
+      position:relative;
+      z-index:20;
+      border-bottom:1px solid rgba(48,40,32,.10);
+    }
+    .top-colors{
+      height:20px;
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+    }
+    .top-colors span:nth-child(1){background:var(--terra)}
+    .top-colors span:nth-child(2){background:var(--verde)}
+    .top-colors span:nth-child(3){background:var(--amarelo)}
+    .top-colors span:nth-child(4){background:var(--marrom)}
+
+    .header-main{
+      min-height:92px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+      padding:18px 235px 18px 80px;
+    }
+    .header-location{
+      position:absolute;
+      right:90px;
+      top:50%;
+      transform:translateY(-50%);
+      font-size:14px;
+      letter-spacing:.2px;
+      color:#6e6459;
+      white-space:nowrap;
+    }
+    .brand{
+      text-decoration:none;
+      font-family:Georgia, "Times New Roman", serif;
+      font-size:40px;
+      letter-spacing:-1px;
+      text-transform:lowercase;
+      line-height:1;
+    }
+    .cart-trigger{
+      position:absolute;
+      right:28px;
+      top:50%;
+      transform:translateY(-50%);
+      width:48px;
+      height:48px;
+      border:1px solid var(--borda);
+      border-radius:50%;
+      background:#f5f0e5;
+      color:var(--marrom);
+      display:grid;
+      place-items:center;
+      transition:.2s ease;
+    }
+    .cart-trigger:hover{transform:translateY(-50%) scale(1.04)}
+    .cart-trigger svg{width:22px;height:22px}
+    .cart-count{
+      position:absolute;
+      right:-2px;
+      top:-3px;
+      min-width:19px;
+      height:19px;
+      padding:0 5px;
+      border-radius:20px;
+      background:var(--terra);
+      color:white;
+      font-size:11px;
+      display:none;
+      place-items:center;
+      font-weight:bold;
+    }
+    .cart-trigger.has-items .cart-count{display:grid}
+
+    /* CART BOX */
+    .cart-panel{
+      position:absolute;
+      right:22px;
+      top:82px;
+      width:min(380px, calc(100vw - 30px));
+      background:#fbf8f0;
+      border:1px solid var(--borda);
+      box-shadow:var(--sombra);
+      padding:18px 20px;
+      display:none;
+    }
+    .cart-panel.open{display:block}
+    .cart-panel h3{
+      margin:0 0 10px;
+      font-family:Georgia,serif;
+      font-size:21px;
+      font-weight:normal;
+    }
+    .cart-items{
+      max-height:190px;
+      overflow:auto;
+      border-top:1px solid var(--borda);
+      border-bottom:1px solid var(--borda);
+      margin-bottom:10px;
+    }
+    .empty-cart{
+      padding:14px 0;
+      color:#766c60;
+      font-size:13px;
+    }
+    .cart-row{
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:10px;
+      padding:9px 0;
+      border-bottom:1px solid rgba(48,40,32,.08);
+      font-size:13px;
+    }
+    .cart-row:last-child{border-bottom:0}
+    .cart-row small{display:block;color:#766c60;margin-top:1px}
+    .remove-item{
+      border:0;
+      background:transparent;
+      color:var(--terra);
+      font-size:12px;
+      padding:2px;
+    }
+    .cart-total{
+      display:flex;
+      justify-content:space-between;
+      font-weight:bold;
+      font-size:14px;
+      margin:8px 0 10px;
+    }
+    .cart-note{
+      font-size:11.5px;
+      line-height:1.4;
+      color:#655b50;
+      margin:0 0 10px;
+    }
+    .checkout-form{
+      display:grid;
+      gap:6px;
+    }
+    .checkout-form input{
+      width:100%;
+      border:1px solid #cfc5b5;
+      background:white;
+      padding:7px 10px;
+      font-size:13px;
+      outline:none;
+    }
+    .checkout-form input:focus{border-color:var(--verde)}
+    .checkout-form input.invalid{border-color:var(--terra)}
+    .field-error{
+      color:var(--terra);
+      font-size:11px;
+      margin-top:-2px;
+      display:none;
+    }
+    .checkout-form button{
+      border:0;
+      background:var(--verde-escuro);
+      color:white;
+      padding:8px 12px;
+      font-size:13px;
+      text-transform:none;
+      font-weight:bold;
+      margin-top:2px;
+    }
+
+    /* PRODUCTS */
+    .products-section{
+      padding:64px 6% 84px;
+      background:var(--creme);
+    }
+    .section-head{
+      max-width:1150px;
+      margin:0 auto 30px;
+      display:flex;
+      align-items:end;
+      justify-content:space-between;
+      gap:20px;
+    }
+    .section-head h2{
+      margin:0;
+      font-family:Georgia, "Times New Roman", serif;
+      font-size:clamp(30px,calc(4vw - 2px),46px);
+      font-weight:normal;
+      letter-spacing:-1px;
+      line-height:1;
+    }
+    .section-head p{
+      margin:0;
+      max-width:430px;
+      color:#6b6157;
+    }
+    .sub-section-head{
+      margin-top:64px;
+    }
+    .product-grid{
+      max-width:1150px;
+      margin:auto;
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:18px;
+    }
+    .product-card{
+      background:#f9f6ee;
+      border:1px solid var(--borda);
+      padding:12px;
+      display:flex;
+      flex-direction:column;
+      min-width:0;
+    }
+    .product-image{
+      aspect-ratio:1/1.08;
+      overflow:hidden;
+      background:#d8d0bf;
+      position:relative;
+    }
+    .product-image img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      transition:opacity .2s ease;
+    }
+    .product-card.is-sold-out .product-image img{
+      opacity:.42;
+    }
+    .product-info{
+      padding:17px 8px 9px;
+      display:flex;
+      flex-direction:column;
+      flex:1;
+    }
+    .product-info h3{
+      margin:0 0 7px;
+      font-family:Georgia,serif;
+      font-size:22px;
+      font-weight:normal;
+    }
+    .product-info p{
+      margin:0 0 13px;
+      color:#6e6459;
+      font-size:13px;
+      min-height:39px;
+    }
+    .product-bottom{
+      margin-top:auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .price{
+      font-weight:bold;
+      font-size:16px;
+    }
+    .price.sold-out{
+      color:#766c60;
+      font-weight:normal;
+      font-style:italic;
+      font-size:14px;
+    }
+    .detail-btn{
+      border:0;
+      background:var(--terra);
+      color:white;
+      padding:9px 13px;
+      font-size:12px;
+      text-transform:lowercase;
+      flex-shrink:0;
+    }
+    .plant-grid .detail-btn{
+      background:var(--verde);
+    }
+
+    /* ORIGIN */
+    .origin-section{
+      background:var(--verde);
+      color:#f5f0e5;
+      padding:84px 6%;
+    }
+    .origin-inner{
+      max-width:1150px;
+      margin:auto;
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:65px;
+      align-items:center;
+    }
+    .origin-text h2{
+      font-family:Georgia,serif;
+      font-size:clamp(34px,4vw,52px);
+      font-weight:normal;
+      margin:0 0 8px;
+    }
+    .origin-subtitle{
+      color:#d6cba9;
+      font-size:18px;
+      margin:0 0 26px;
+    }
+    .origin-text p{
+      color:#e6dfcf;
+      max-width:620px;
+      font-size:15px;
+    }
+    .origin-image{
+      min-height:430px;
+      background-image:url("imagem_3/origem.jpg");
+      background-size:cover;
+      background-position:center;
+      border:1px solid rgba(255,255,255,.16);
+    }
+
+    /* PAGE CART SUMMARY SECTION */
+    .page-cart-section{
+      background:var(--creme-2);
+      padding:56px 6%;
+      border-top:1px solid var(--borda);
+    }
+    .page-cart-box{
+      max-width:860px;
+      margin:auto;
+      background:#fbf8f0;
+      border:1px solid var(--borda);
+      padding:28px 30px;
+      box-shadow:var(--sombra);
+    }
+    .page-cart-box h2{
+      margin:0 0 14px;
+      font-family:Georgia,serif;
+      font-size:28px;
+      font-weight:normal;
+      color:var(--marrom);
+    }
+    .page-cart-empty{
+      padding:18px 20px;
+      background:#f4efe4;
+      border:1px dashed var(--borda);
+      color:#584e44;
+      font-size:15px;
+      line-height:1.55;
+    }
+    .page-cart-body{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:28px;
+      align-items:start;
+    }
+    .page-cart-items{
+      border-top:1px solid var(--borda);
+      border-bottom:1px solid var(--borda);
+      margin-bottom:12px;
+    }
+    .page-cart-form .checkout-form{
+      gap:7px;
+    }
+    .page-cart-form .checkout-form input{
+      padding:8px 11px;
+      font-size:13px;
+    }
+    .page-cart-form .checkout-form button{
+      padding:9px 14px;
+      font-size:13px;
+      background:var(--amarelo);
+    }
+
+    /* MODAL */
+    .modal-backdrop{
+      position:fixed;
+      inset:0;
+      background:rgba(20,18,15,.68);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      z-index:50;
+    }
+    .modal-backdrop.open{display:flex}
+    .product-modal{
+      width:min(760px,100%);
+      max-height:92vh;
+      overflow:auto;
+      background:#faf7ef;
+      position:relative;
+      box-shadow:0 30px 80px rgba(0,0,0,.28);
+    }
+    .modal-close{
+      position:absolute;
+      top:12px;
+      right:12px;
+      width:38px;
+      height:38px;
+      border:1px solid var(--borda);
+      background:#f7f1e4;
+      border-radius:50%;
+      z-index:2;
+      font-size:22px;
+    }
+    .modal-content{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+    }
+    .modal-media{
+      display:flex;
+      flex-direction:column;
+      background:#e5decb;
+    }
+    .modal-photo{
+      flex:1;
+      min-height:390px;
+      background-image:url("imagem_3/cacau100_3.jpeg");
+      background-size:cover;
+      background-position:center;
+      transition:opacity .2s ease;
+    }
+    .modal-photo.is-sold-out{
+      opacity:.42;
+    }
+    .modal-thumbs{
+      display:none;
+      gap:8px;
+      padding:10px;
+      background:#f2ece1;
+      border-top:1px solid var(--borda);
+    }
+    .modal-thumbs.has-thumbs{
+      display:flex;
+    }
+    .modal-thumb{
+      width:54px;
+      height:54px;
+      padding:0;
+      border:2px solid transparent;
+      background:#d8d0bf;
+      overflow:hidden;
+    }
+    .modal-thumb.active{
+      border-color:var(--verde-escuro);
+    }
+    .modal-thumb img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+    .modal-copy{padding:48px 34px 34px}
+    .modal-copy h2{
+      font-family:Georgia,serif;
+      font-size:34px;
+      font-weight:normal;
+      margin:0 0 12px;
+    }
+    .modal-description{color:#655b50;font-size:14px;line-height:1.6}
+    .modal-meta{
+      margin:22px 0;
+      padding:15px 0;
+      border-top:1px solid var(--borda);
+      border-bottom:1px solid var(--borda);
+      display:grid;
+      gap:10px;
+      font-size:14px;
+    }
+    .variant-group{
+      display:grid;
+      gap:7px;
+      margin-top:4px;
+    }
+    .variant-option{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      border:1px solid var(--borda);
+      background:white;
+      padding:9px 12px;
+      font-size:13px;
+      text-align:left;
+      transition:border-color .15s ease, background .15s ease;
+    }
+    .variant-option.active{
+      border-color:var(--verde-escuro);
+      background:#f2ece1;
+      font-weight:bold;
+    }
+    .modal-price{font-size:22px;font-weight:bold;margin-bottom:17px}
+    .add-btn{
+      width:100%;
+      border:0;
+      background:var(--verde-escuro);
+      color:white;
+      padding:14px;
+      font-weight:bold;
+    }
+    .add-btn:disabled{
+      background:#a8a095;
+      cursor:not-allowed;
+    }
+
+    /* FOOTER */
+    footer{
+      background:var(--marrom);
+      color:#eee6d7;
+      padding:26px 6%;
+    }
+    .footer-inner{
+      max-width:1150px;
+      margin:auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+    }
+    .footer-brand{
+      font-family:Georgia,serif;
+      font-size:25px;
+      display:flex;
+      align-items:baseline;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+    .footer-location{
+      font-family:Arial, Helvetica, sans-serif;
+      font-size:13px;
+      color:rgba(238,230,215,.82);
+    }
+    .footer-icons{display:flex;gap:10px}
+    .footer-icon{
+      width:44px;
+      height:44px;
+      display:grid;
+      place-items:center;
+      color:var(--marrom);
+      background:#f5f0e5;
+      border:1px solid rgba(245,240,229,.72);
+      border-radius:50%;
+      text-decoration:none;
+      padding:0;
+      transition:transform .2s ease, background .2s ease;
+    }
+    .footer-icon:hover{
+      transform:translateY(-2px);
+      background:#fffaf0;
+    }
+    .footer-icon svg{
+      width:20px;
+      height:20px;
+      stroke:currentColor;
+    }
+    .footer-icon:focus-visible{
+      outline:2px solid var(--amarelo);
+      outline-offset:3px;
+    }
+
+    /* TOAST */
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:25px;
+      transform:translate(-50%,20px);
+      opacity:0;
+      pointer-events:none;
+      background:var(--verde-escuro);
+      color:white;
+      padding:12px 17px;
+      z-index:100;
+      transition:.25s ease;
+      font-size:13px;
+    }
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+
+    @media (max-width: 900px){
+      .product-grid{grid-template-columns:repeat(2,1fr)}
+      .origin-inner{grid-template-columns:1fr;gap:35px}
+      .origin-image{min-height:320px}
+      .page-cart-body{grid-template-columns:1fr;gap:20px}
+    }
+
+    @media (max-width: 640px){
+      .top-colors{height:14px}
+      .header-main{min-height:74px;padding:15px 142px 15px 52px}
+      .header-location{right:65px;font-size:11px;max-width:76px;white-space:normal;line-height:1.25;text-align:right}
+      .brand{font-size:31px}
+      .cart-trigger{right:15px;width:42px;height:42px}
+      .cart-panel{right:10px;top:66px}
+
+      .products-section{padding:45px 18px 65px}
+      .section-head{display:block;margin-bottom:24px}
+      .section-head h2{margin-bottom:8px;font-size:29px}
+      .sub-section-head{margin-top:48px}
+      .product-grid{grid-template-columns:1fr;gap:14px}
+      .product-card{display:grid;grid-template-columns:145px 1fr;gap:10px;padding:9px}
+      .product-image{aspect-ratio:1/1}
+      .product-info{padding:9px 5px}
+      .product-info h3{font-size:20px}
+      .product-info p{min-height:0}
+      .product-bottom{align-items:flex-start;flex-direction:column}
+      .detail-btn{width:100%}
+
+      .origin-section{padding:62px 20px}
+      .origin-image{min-height:270px}
+
+      .page-cart-section{padding:44px 18px}
+      .page-cart-box{padding:22px 18px}
+
+      .modal-content{grid-template-columns:1fr}
+      .modal-photo{min-height:260px}
+      .modal-copy{padding:30px 24px 25px}
+      .modal-copy h2{font-size:30px}
+
+      .footer-inner{flex-direction:column;align-items:flex-start}
+    }
+  </style>
 </head>
 
-<body class="hub-page">
+<body>
+  <header>
+    <div class="top-colors" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
 
-  <div class="hub-shell">
-    <main class="link-hub" aria-labelledby="hub-title">
+    <div class="header-main">
+      <a class="brand" href="#" aria-label="thigre início">thigre</a>
 
-      <!-- Header -->
-      <header class="hub-header">
-        <h1 id="hub-title">thigre</h1>
-        <div class="hub-bio">
-          <p class="hub-tagline">Cacau em sua forma mais pura, integra e ancestral.</p>
-          <p class="hub-origin">Itacaré &amp; Maraú · Bahia</p>
+      <button class="cart-trigger" id="cartTrigger" aria-label="Abrir carrinho" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 4h2l2.1 11.1a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 1.9-1.4L21 8H6"/>
+          <circle cx="10" cy="20" r="1"/>
+          <circle cx="18" cy="20" r="1"/>
+        </svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+
+      <aside class="cart-panel" id="cartPanel" aria-label="Resumo do carrinho">
+        <h3>Seu carrinho</h3>
+        <div class="cart-items" id="cartItems">
+          <div class="empty-cart">Seu carrinho está vazio.</div>
         </div>
-      </header>
-
-      <!-- Navegação / Links -->
-      <nav class="hub-links" aria-label="Links principais">
-
-        <!-- Item 01: Linhagem Grega -->
-        <div class="hub-link-item">
-          <button type="button" class="hub-link accordion-toggle" aria-expanded="false" aria-controls="linhagem-info" id="linhagem-btn">
-            <span class="hub-link-number">#</span>
-            <span class="hub-link-copy"><strong>Linhagem Grega</strong></span>
-            <span class="hub-link-arrow" aria-hidden="true">↓</span>
-          </button>
-          <div id="linhagem-info" class="accordion-content linhagem-content" role="region" aria-labelledby="linhagem-btn">
-            <p>Ancestralidade não é um conceito distante ou abstrato; é a memória viva que carregamos na pele, no sangue e no modo de pisar a terra. Não somos o início de nada — somos a continuação de uma longa linha de histórias, escolhas e travessias.</p>
-            
-            <div class="sequence-nav">
-              <button type="button" class="sub-toggle-btn active" data-target="seq-continuidade">A força da continuidade</button>
-              <button type="button" class="sub-toggle-btn" data-target="seq-travessia">A Coragem da Travessia</button>
-              <button type="button" class="sub-toggle-btn" data-target="seq-alma-baiana">Alma baiana</button>
-            </div>
-
-            <div id="seq-continuidade" class="sequence-box active">
-              <h4 class="section-title">A força da continuidade</h4>
-              <p>Reconhecer de onde vem a força que nos sustenta é recusar o isolamento. Quando nos conectamos com as nossas raízes, deixamos de ser indivíduos fragmentados e nos tornamos continuidade de uma mesma história.</p>
-            </div>
-
-            <div id="seq-travessia" class="sequence-box">
-              <h4 class="section-title">A Coragem da Travessia</h4>
-              <p>Existimos porque outros tiveram a coragem de cruzar o desconhecido e deixar para trás a terra natal. Reaprender a ler a terra, entender novos climas e seguir a plantar.</p>
-              <p>Um roteiro que segue de Grécia à Itália, cruza o oceano e desmbarca em solo paulista a cultivar café, e agora habita em solo fértil na Bahia.</p>
-              <p><em>Thigre é o sangue que não tem medo de mover-se e renovar-se.</em></p>
-            </div>
-
-            <div id="seq-alma-baiana" class="sequence-box">
-              <h4 class="section-title">Alma baiana</h4>
-              <p>Nosso cacau extrai sua força diretamente do solo fértil de Maraú. O terroir tropical baiano concede ao fruto notas sensoriais puras, raras e intensas, conectando o consumidor à sabedoria ancestral da terra brasileira.</p>
-            </div>
-          </div>
+        <div class="cart-total">
+          <span>Total</span>
+          <span id="cartTotal">R$ 0,00</span>
         </div>
 
-        <!-- Item 02: Cacau Cerimonial -->
-        <div class="hub-link-item">
-          <button type="button" class="hub-link accordion-toggle" aria-expanded="false" aria-controls="cacau-cerimonial-info" id="cacau-btn">
-            <span class="hub-link-number">#</span>
-            <span class="hub-link-copy"><strong>Cacau Cerimonial</strong></span>
-            <span class="hub-link-arrow" aria-hidden="true">↓</span>
-          </button>
-          <div id="cacau-cerimonial-info" class="accordion-content cacau-content" role="region" aria-labelledby="cacau-btn">
-            <p>O Cacau Cerimonial é o cacau em sua forma mais pura, íntegra e ancestral. É uma medicina de presença, calma e expansão do coração, ideal para momentos de pausa, meditação, criação e rituais diários de bem-estar.</p>
-            
-            <div class="cacau-actions">
-              <button type="button" class="cacau-action-btn active" data-cacau-target="theobroma">Theobroma Cacao</button>
-              <button type="button" class="cacau-action-btn" data-cacau-target="chakra-cardiaco">Chakra Cardíaco</button>
-            </div>
+        <p class="cart-note">Ao finalizar sua seleção, direcionamos seu pedido para um representante local concluir tudo com você pelo WhatsApp</p>
 
-            <div id="theobroma" class="sequence-box active">
-              <h4 class="section-title">Theobroma Cacao</h4>
-              <p>É o nome científico do cacaueiro, nomeado em 1753 pelo botânico Carl Linnaeus, o termo junta do grego: Theo (Deus) e broma (alimento) — "Alimento dos Deuses". Uma homenagem à reverência sagrada com que os povos originários das Américas já tratavam esta planta há milênios.</p>
-            </div>
+        <form class="checkout-form" id="headerCheckoutForm" data-checkout-form novalidate>
+          <input id="headerName" type="text" placeholder="Seu Nome" autocomplete="name" required>
+          <div class="field-error" data-error="name">Informe seu nome.</div>
 
-            <div id="chakra-cardiaco" class="sequence-box">
-              <h4 class="section-title">Chakra Cardíaco</h4>
-              <p>Fisiologicamente, o cacau puro é um vasodilatador natural que aumenta o fluxo sanguíneo e a nutrição celular. Energeticamente, atua no Chakra Cardíaco (Anahata), abrindo espaço para a presença, o acolhimento, a escuta interna e a expansão da consciência pelo centro do peito.</p>
-            </div>
-            
-          </div>
+          <input id="headerWhatsapp" type="tel" placeholder="Seu Whatsapp" autocomplete="tel" required>
+          <div class="field-error" data-error="whatsapp">Informe um WhatsApp válido.</div>
+
+          <input id="headerCep" type="text" placeholder="CEP para entrega" inputmode="numeric" autocomplete="postal-code" maxlength="9" required>
+          <div class="field-error" data-error="cep">Informe um CEP válido.</div>
+
+          <button type="submit">Combinar entrega no whatsapp</button>
+        </form>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+    <section class="products-section" id="produtos">
+      <div class="section-head">
+        <div>
+          <h2>cacau</h2>
         </div>
-
-        <!-- Item 03: Empório Thigre -->
-        <div class="hub-link-item" id="loja-section">
-          <button type="button" class="hub-link accordion-toggle" aria-expanded="false" aria-controls="loja-info" id="loja-btn">
-            <span class="hub-link-number">#</span>
-            <span class="hub-link-copy"><strong>Empório Thigre</strong></span>
-            <span class="hub-link-arrow" aria-hidden="true">↓</span>
-          </button>
-          <div id="loja-info" class="accordion-content loja-content" role="region" aria-labelledby="loja-btn">
-             <!-- Linha Cacao Concept -->
-            <div class="products-grid">
-           
-              <div class="product-card">
-                <div class="product-thumb">
-                  <img src="img/barras1.jpeg" alt="Cacau 100%" />
-                  <span class="product-tag"># intenso</span>
-                </div>
-                <h3>Cacau 100%</h3>
-                <p class="price-range">A partir de R$ 89,50</p>
-                <button type="button" class="open-modal-btn" data-product="cacau100">Ver detalhes</button>
-              </div>
-
-          
-              <div class="product-card">
-                <div class="product-thumb">
-                  <img src="img/nibsthigre1.jpg" alt="Nibs de Cacau" />
-                </div>
-                <h3>Nibs e Chá de Cacau</h3>
-                <p class="price-range">R$ 11,00</p>
-                <button type="button" class="open-modal-btn" data-product="nibs">Ver detalhes</button>
-              </div>
-
-              <div class="product-card">
-                <div class="product-thumb">
-                  <img src="img/frutos1.jpeg" alt="Cabaça de Cacau" />
-                  <span class="product-tag"># O Fruto</span>
-                </div>
-                <h3>Cabaça de Cacau</h3>
-                <p class="price-range">R$ 7,50</p>
-                <button type="button" class="open-modal-btn" data-product="cabaca">Ver detalhes</button>
-              </div>
-
-
-              <div class="product-card">
-                <div class="product-thumb">
-                  <img src="img/feno-grego.jpg" alt="Feno Grego" />
-                  <span class="product-tag"># estimulante</span>
-                </div>
-                <h3>Feno Grego</h3>
-                <p class="price-range">R$ 5,00</p>
-                <button type="button" class="open-modal-btn" data-product="fenogrego">Ver detalhes</button>
-              </div>
-
-              <div class="product-card">
-                <div class="product-thumb">
-                  <img src="img/mudas1.jpeg" alt="Viveiro e Mudas" />
-                  <span class="product-tag"># plante</span>
-                </div>
-                <h3>Viveiro e Mudas</h3>
-                <p class="price-range">A partir de R$ 12,00</p>
-                <button type="button" class="open-modal-btn" data-product="viveiro">Ver opções</button>
-              </div>
-
-            </div>
-
-            <!-- Mini Carrinho / Checkout Resumido -->
-            <div class="cart-summary-box">
-              <h4>Seu Carrinho</h4>
-              <div id="cart-content-area">
-                <!-- Renderizado via Javascript -->
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-      </nav>
-
-    </main>
-
-  </div>
-
-  <!-- Footer Fixado com Links Discretos e Ações -->
-  <footer class="hub-footer">
-    <div class="footer-container">
-      <div class="footer-icons">
-        <a href="https://wa.me/5573999664477" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-        </a>
-        <a href="https://instagram.com/thigre.c" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-        </a>
-        <button type="button" id="footer-cart-btn" class="footer-cart-link" aria-label="Carrinho de compras">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-          <span id="footer-cart-count" class="cart-badge">0</span>
-        </button>
       </div>
 
-      <!-- Menu Discreto do Rodapé -->
-      <nav class="footer-subnav" aria-label="Navegação secundária do rodapé">
-        <a href="#" class="footer-sublink">Seja um Parceiro Thigre</a>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="origin-section" id="origem">
+      <div class="origin-inner">
+        <div class="origin-text">
+          <h2>Da origem ao produto</h2>
+          <p>O THIGRE nasce na Península de Maraú, Bahia, em meio à floresta tropical, onde o cultivo do cacau acompanha os ciclos da natureza e valoriza o território de origem.</p>
+          <p>Da seleção das amêndoas à produção artesanal em pequenos lotes, buscamos preservar a identidade do cacau e transformar essa matéria-prima em produtos e experiências de sabor, conhecimento e criação.</p><p>Lotes sazonais.</p>
+        </div>
+        <div class="origin-image" role="img" aria-label="Cacau em cultivo"></div>
+      </div>
+    </section>
+
+    <section class="products-section" id="cultivo">
+      <div class="section-head">
+        <div>
+          <h2>cultivo</h2>
+        </div>
+      </div>
+
+      <div class="product-grid plant-grid" id="plantGrid"></div>
+    </section>
+
+    <section class="page-cart-section" id="resumo-carrinho" aria-label="Resumo do pedido">
+      <div class="page-cart-box">
+        <h2>Seu carrinho</h2>
+        <div id="pageCartEmpty" class="page-cart-empty">
+          Adicione seus produtos ao carrinho e finalize seu atendimento pelo WhatsApp. Entregas agendadas em Itacaré e região.
+        </div>
+        <div id="pageCartContent" class="page-cart-body" style="display:none;">
+          <div>
+            <div class="page-cart-items" id="pageCartItems"></div>
+            <div class="cart-total">
+              <span>Total</span>
+              <span id="pageCartTotal">R$ 0,00</span>
+            </div>
+            <p class="cart-note">Ao finalizar sua seleção, direcionamos seu pedido para um representante local concluir tudo com você pelo WhatsApp</p>
+          </div>
+          <div class="page-cart-form">
+            <form class="checkout-form" id="pageCheckoutForm" data-checkout-form novalidate>
+              <input id="pageName" type="text" placeholder="Seu Nome" autocomplete="name" required>
+              <div class="field-error" data-error="name">Informe seu nome.</div>
+
+              <input id="pageWhatsapp" type="tel" placeholder="Seu Whatsapp" autocomplete="tel" required>
+              <div class="field-error" data-error="whatsapp">Informe um WhatsApp válido.</div>
+
+              <input id="pageCep" type="text" placeholder="CEP para entrega" inputmode="numeric" autocomplete="postal-code" maxlength="9" required>
+              <div class="field-error" data-error="cep">Informe um CEP válido.</div>
+
+              <button type="submit">Combinar entrega no whatsapp</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span>thigre.com</span>
+        <span class="footer-location">| Itacaré &amp; Maraú - Bahia</span>
+      </div>
+      <nav class="footer-icons" aria-label="Links">
+        <a class="footer-icon" href="https://wa.me/5573999664477" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5Z"/>
+            <path d="M8.8 8.2c.2-.4.4-.4.7-.4h.4c.2 0 .4.1.5.4l.6 1.4c.1.2.1.4-.1.6l-.5.6c.5 1 1.3 1.8 2.4 2.3l.6-.5c.2-.2.4-.2.6-.1l1.4.6c.3.1.4.3.4.5v.4c0 .3-.1.5-.4.7-.5.3-1.2.4-1.8.2-2.1-.7-4.2-2.8-5.2-4.7-.4-.7-.5-1.4-.1-2Z"/>
+          </svg>
+        </a>
+        <a class="footer-icon" href="https://instagram.com/thigre.c" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3.5" y="3.5" width="17" height="17" rx="4"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.4" cy="6.7" r="1"/>
+          </svg>
+        </a>
+        <button class="footer-icon" id="footerCart" type="button" aria-label="Abrir carrinho">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 4h2l2.1 11.1a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 1.9-1.4L21 8H6"/>
+            <circle cx="10" cy="20" r="1"/>
+            <circle cx="18" cy="20" r="1"/>
+          </svg>
+        </button>
       </nav>
     </div>
   </footer>
 
-  <!-- Modal Detalhes do Produto -->
-  <div id="product-modal" class="modal-overlay">
-    <div class="modal-body">
-      <button type="button" class="close-modal-btn" aria-label="Fechar">&times;</button>
-      
-      <div class="product-modal-layout">
-        <div class="modal-carousel-container">
-          <div class="carousel-track" id="carousel-track">
-          </div>
-          <button type="button" class="carousel-nav prev" id="carousel-prev" aria-label="Imagem anterior">&#10094;</button>
-          <button type="button" class="carousel-nav next" id="carousel-next" aria-label="Próxima imagem">&#10095;</button>
-          <div class="carousel-dots" id="carousel-dots"></div>
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="product-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Fechar">×</button>
+      <div class="modal-content">
+        <div class="modal-media">
+          <div class="modal-photo" id="modalPhoto"></div>
+          <div class="modal-thumbs" id="modalThumbs"></div>
         </div>
-
-        <div id="modal-content" class="modal-details">
+        <div class="modal-copy">
+          <h2 id="modalTitle"></h2>
+          <p class="modal-description" id="modalDescription"></p>
+          <div class="modal-meta">
+            <div id="modalSpecRow"><strong>Apresentação:</strong> <span id="modalWeight"></span></div>
+            <div id="modalVariantsContainer" style="display:none;">
+              <strong>Escolha uma opção:</strong>
+              <div class="variant-group" id="modalVariants"></div>
+            </div>
+            <div><strong>Valor:</strong> <span id="modalPrice"></span></div>
+          </div>
+          <button class="add-btn" id="modalAdd" type="button">Adicionar ao carrinho</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Arquivo de Produtos e Script Principal -->
-  <script src="./products.js"></script>
+  <div class="toast" id="toast" role="status"></div>
 
   <script>
-    let cart = [];
-    let currentSlide = 0;
+    const NIBS_BASE_TEXT = "Cacau em sua forma mais bruta e pura. Amêndoas de cacau torradas e descascadas.";
+    const NIBS_GALLERY = ["imagem_3/nibs1.png", "imagem_3/nibs3.png", "imagem_3/nibs.jpeg"];
+    const INFUSAO_GALLERY = ["imagem_3/casca.jpeg", "imagem_3/casca2.jpg"];
+    const BABOSA_GALLERY = ["imagem_3/babosa1.jpg", "imagem_3/babosa2.jpg"];
+    const DEFAULT_MODAL_PHOTO = "imagem_3/cacau100_3.jpeg";
+    const WHATSAPP_NUMBER = "5573999664477";
 
-    document.addEventListener('DOMContentLoaded', () => {
-      // Accordion Principal
-      const toggleBtns = document.querySelectorAll('.accordion-toggle');
-      toggleBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const isExpanded = btn.getAttribute('aria-expanded') === 'true';
-          toggleBtns.forEach(otherBtn => otherBtn.setAttribute('aria-expanded', 'false'));
-          btn.setAttribute('aria-expanded', !isExpanded);
-        });
-      });
-
-      // Sub-toggles
-      function setupSubToggles(buttonsSelector, boxSelector) {
-        const btns = document.querySelectorAll(buttonsSelector);
-        btns.forEach(btn => {
-          btn.addEventListener('click', () => {
-            const targetId = btn.getAttribute('data-target') || btn.getAttribute('data-cacau-target');
-            if(!targetId) return;
-
-            btns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-
-            document.querySelectorAll(boxSelector).forEach(box => box.classList.remove('active'));
-            const targetBox = document.getElementById(targetId);
-            if(targetBox) targetBox.classList.add('active');
-          });
-        });
-      }
-
-      setupSubToggles('.sub-toggle-btn', '.linhagem-content .sequence-box');
-      setupSubToggles('.cacau-action-btn[data-cacau-target]', '.cacau-content .sequence-box');
-
-      // Botão "Conheça Nosso Cacau"
-      const btnGoStore = document.getElementById('btn-go-store');
-      if (btnGoStore) {
-        btnGoStore.addEventListener('click', () => {
-          const lojaBtn = document.getElementById('loja-btn');
-          lojaBtn.setAttribute('aria-expanded', 'true');
-          document.getElementById('loja-section').scrollIntoView({ behavior: 'smooth' });
-        });
-      }
-
-      // Modal de Produtos com Carrossel
-      const modal = document.getElementById('product-modal');
-      const modalContent = document.getElementById('modal-content');
-      const track = document.getElementById('carousel-track');
-      const dotsContainer = document.getElementById('carousel-dots');
-      const closeModalBtn = document.querySelector('.close-modal-btn');
-
-      function openProductModal(key) {
-        const prod = PRODUCTS_DATA[key];
-        if(!prod) return;
-        currentSlide = 0;
-
-        track.innerHTML = prod.images.map(imgSrc => `<img src="${imgSrc}" alt="${prod.name}" />`).join('');
-        dotsContainer.innerHTML = prod.images.map((_, i) => `<span class="dot ${i === 0 ? 'active' : ''}" data-index="${i}"></span>`).join('');
-        updateCarousel();
-
-        let variantsHTML = prod.variants.map((v, i) => {
-          if (!v.available) {
-            return `<label class="variant-opt disabled"><input type="radio" name="p-var" disabled> ${v.name} - Indisponível</label>`;
+    const PRODUCTS = [
+      {
+        id: "cacau-100",
+        category: "loja",
+        name: "Cacau 100%",
+        price: 89.5,
+        priceLabel: "R$ 89,50",
+        weight: "300g",
+        shortDescription: "Cacau 100% puro e selecionado para uso cerimonial e culinário.",
+        description: "Cacau 100% puro, selecionado a partir do cultivo em Maraú, para uso individual ou coletivo. Sugestão de uso: 15g para 300ml em bebidas quentes, além de raspas em iogurtes e receitas.",
+        image: "imagem_3/cacau100_3.jpeg",
+        gallery: ["imagem_3/cacau100_3.jpeg", "imagem_3/cacau100.jpg"],
+        position: "center",
+        soldOut: false
+      },
+      {
+        id: "nibs-100",
+        category: "loja",
+        name: "Nibs de Cacau 100%",
+        price: 12,
+        priceLabel: "a partir de R$ 12,00",
+        weight: "50g ou 123g",
+        shortDescription: NIBS_BASE_TEXT,
+        description: `${NIBS_BASE_TEXT} Produto natural de origem artesanal e cultivo cuidadoso, que valoriza a amêndoa pura sem aditivos ou açúcar adicionado. Nibs Natural: adicione a frutas, iogurtes, smoothies ou consuma como topping crocante.`,
+        image: "imagem_3/nibs1.png",
+        gallery: NIBS_GALLERY,
+        position: "center",
+        soldOut: false,
+        variants: [
+          {
+            id: "nibs-50g",
+            label: "50g",
+            price: 12,
+            image: "imagem_3/nibs1.png",
+            gallery: NIBS_GALLERY,
+            position: "center"
+          },
+          {
+            id: "nibs-123g",
+            label: "123g",
+            price: 26,
+            image: "imagem_3/nibs1.png",
+            gallery: NIBS_GALLERY,
+            position: "center"
           }
-          return `<label class="variant-opt"><input type="radio" name="p-var" value="${i}" ${i === 0 || !prod.variants[0].available ? 'checked' : ''}> ${v.name} — R$ ${v.price.toFixed(2).replace('.', ',')}</label>`;
-        }).join('');
+        ]
+      },
+      {
+        id: "mix-de-nibs",
+        category: "loja",
+        name: "Mix de Nibs",
+        price: 18,
+        priceLabel: "R$ 18,00",
+        weight: "90g",
+        shortDescription: "Combinações artesanais com nibs de cacau em pequenas porções.",
+        description: "Combinação especial de nibs de cacau e amendoim em embalagem de 90g, unindo o sabor intenso do cacau natural à crocância do amendoim para o dia a dia, lanches ou pausas rápidas.",
+        image: "imagem_3/amendoim.jpeg",
+        gallery: ["imagem_3/mix_nibs_amendoim.jpeg"],
+        position: "center",
+        soldOut: false,
+        variants: [
+          {
+            id: "mix-nibs-amendoim-90g",
+            label: "Amendoim & Cacau — 90g",
+            price: 18,
+            image: "imagem_3/amendoim.jpeg",
+            gallery: ["imagem_3/mix_nibs_amendoim.jpeg"],
+            position: "center"
+          }
+        ]
+      },
+      {
+        id: "infusao-cacau",
+        category: "loja",
+        name: "Infusão de Cacau",
+        price: 6,
+        priceLabel: "a partir de R$ 6,00",
+        weight: "30g ou 90g",
+        shortDescription: "Cascas de cacau seca e torrado para chás, aromáticos e banhos",
+        description: "Cascas selecionadas de cacau indicado para chás, aromáticos e banhos. Modo de uso: utilize 1 colher de sopa (cerca de 5g) para 250ml de água quente em infusão por 5 a 8 minutos, ou 30g para preparo de banho de imersão/ervas. Rendimento sugerido: 30g rende até 6 xícaras (ou 1 banho); 90g rende até 18 xícaras (ou 3 banhos).",
+        image: "imagem_3/casca.jpeg",
+        gallery: INFUSAO_GALLERY,
+        position: "center",
+        soldOut: false,
+        variants: [
+          {
+            id: "infusao-30g",
+            label: "30g",
+            price: 6,
+            image: "imagem_3/casca.jpeg",
+            gallery: INFUSAO_GALLERY,
+            position: "center"
+          },
+          {
+            id: "infusao-90g",
+            label: "90g",
+            price: 12,
+            image: "imagem_3/casca.jpeg",
+            gallery: INFUSAO_GALLERY,
+            position: "center"
+          }
+        ]
+      }
+    ];
 
-        modalContent.innerHTML = `
-          <h3 style="margin-top:0; font-family: var(--display); font-size: 1.5rem;">${prod.name}</h3>
-          <p style="font-size:0.85rem; line-height: 1.6; color: var(--color-ink); margin: 12px 0 14px;">${prod.desc}</p>
-          
-          ${prod.usage ? `
-            <div class="product-usage-box">
-              <strong>Sugestão de uso</strong>
-              <p>${prod.usage}</p>
-            </div>
-          ` : ''}
+    const PLANTS = [
+      {
+        id: "arruda",
+        category: "plantar",
+        name: "Arruda",
+        price: 20,
+        priceLabel: "R$ 20,00",
+        weight: "Muda enraizada",
+        shortDescription: "Muda de Arruda. Ideal para jardins, vasos e cultivo doméstico.",
+        description: "Muda de Arruda. Ideal para jardins, vasos e cultivo doméstico. Tradicionalmente reconhecida como uma poderosa planta de proteção espiritual e limpeza energética, muito utilizada em entradas de casas e jardins para afastar energias densas e atrair boas vibrações.",
+        image: "imagem_3/arruda.jpeg",
+        position: "center",
+        soldOut: false
+      },
+      {
+        id: "babosa",
+        category: "plantar",
+        name: "Babosa / Aloe Vera",
+        price: 12,
+        priceLabel: "a partir de R$ 12,00",
+        weight: "Folha fina ou folha grossa",
+        shortDescription: "Mudas de Babosa, disponível em duas variedades diferentes.",
+        description: "Mudas de Babosa, disponível em duas variedades diferentes. Além de suas propriedades revitalizantes, é amplamente cultivada como planta de poder e proteção, associada à purificação de ambientes, renovação de forças e escudo energético para o lar.",
+        image: "imagem_3/babosa1.jpg",
+        position: "center",
+        soldOut: false,
+        variants: [
+          {
+            id: "babosa-fina",
+            label: "Folha fina",
+            price: 12,
+            image: "imagem_3/babosa1.jpg",
+            gallery: BABOSA_GALLERY,
+            position: "center"
+          },
+          {
+            id: "babosa-grossa",
+            label: "Folha grossa",
+            price: 20,
+            image: "imagem_3/babosa1.jpg",
+            gallery: BABOSA_GALLERY,
+            position: "center"
+          }
+        ]
+      },
+      {
+        id: "comigo-ninguem-pode",
+        category: "plantar",
+        name: "Comigo-ninguém-pode",
+        price: 40,
+        priceLabel: "a partir de R$ 40,00",
+        weight: "Vaso pequeno (30cm) ou vaso grande (90cm)",
+        shortDescription: "Planta ornamental de folhagem exuberante, cultivada à meia-sombra em dois tamanhos de vaso.",
+        description: "Planta ornamental de folhagem exuberante, cultivada à meia-sombra em dois tamanhos de vaso. Clássica planta de poder e proteção na cultura popular, tradicionalmente posicionada próxima a portas e entradas para filtrar energias negativas e guardar o equilíbrio do ambiente.",
+        image: "imagem_3/comigo.jpeg",
+        position: "center",
+        soldOut: false,
+        variants: [
+          {
+            id: "cnp-pequeno",
+            label: "Vaso pequeno — planta 30cm",
+            price: 40,
+            image: "imagem_3/comigo.jpeg",
+            position: "center"
+          },
+          {
+            id: "cnp-grande",
+            label: "Vaso grande — planta 90cm",
+            price: 90,
+            image: "imagem_3/comigo.jpeg",
+            position: "center"
+          }
+        ]
+      },
+      {
+        id: "pitaya-branca",
+        category: "plantar",
+        name: "Mudas de Pitaya",
+        price: 26,
+        priceLabel: "R$ 26,00",
+        weight: "3 hastes de pitaya, sem vaso",
+        shortDescription: "Kit com 3 hastes enraizadas de pitaya de polpa branca",
+        description: "Kit com 3 hastes enraizadas de pitaya de polpa branca, enviadas sem vaso para plantio direto no solo, mourões ou vasos amplos. Mudas com tamanhos variados entre 20cm e 30cm, prontas para enraizamento definitivo e condução em locais ensolarados.",
+        image: "imagem_3/pitaya.jpg",
+        position: "center",
+        soldOut: false
+      }
+    ];
 
-          <div class="variants-list">
-            <strong style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.05em; color: var(--color-ink);">Opções disponíveis:</strong>
-            ${variantsHTML}
+    const ITEMS_BY_ID = Object.fromEntries([...PRODUCTS, ...PLANTS].map(item => [item.id, item]));
+
+    function loadCart(){
+      try{
+        const parsed = JSON.parse(localStorage.getItem("thigre_cart") || "[]");
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    let cart = loadCart();
+    let selectedProduct = null;
+    let selectedVariant = null;
+
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+    const moneyFormatter = new Intl.NumberFormat("pt-BR", {style:"currency", currency:"BRL"});
+    const money = (value) => moneyFormatter.format(value);
+
+    const dom = {
+      productGrid: $("#productGrid"),
+      plantGrid: $("#plantGrid"),
+      cartCount: $("#cartCount"),
+      cartTrigger: $("#cartTrigger"),
+      cartPanel: $("#cartPanel"),
+      cartItems: $("#cartItems"),
+      cartTotal: $("#cartTotal"),
+      pageCartEmpty: $("#pageCartEmpty"),
+      pageCartContent: $("#pageCartContent"),
+      pageCartItems: $("#pageCartItems"),
+      pageCartTotal: $("#pageCartTotal"),
+      modalBackdrop: $("#modalBackdrop"),
+      modalPhoto: $("#modalPhoto"),
+      modalThumbs: $("#modalThumbs"),
+      modalTitle: $("#modalTitle"),
+      modalDescription: $("#modalDescription"),
+      modalSpecRow: $("#modalSpecRow"),
+      modalWeight: $("#modalWeight"),
+      modalVariantsContainer: $("#modalVariantsContainer"),
+      modalVariants: $("#modalVariants"),
+      modalPrice: $("#modalPrice"),
+      modalAdd: $("#modalAdd"),
+      toast: $("#toast")
+    };
+
+    function getDisplayPriceLabel(item){
+      if(item.soldOut) return item.priceLabel;
+      if(item.variants && item.variants.length){
+        const minPrice = Math.min(...item.variants.map(v => v.price));
+        return `a partir de ${money(minPrice)}`;
+      }
+      return item.priceLabel || money(item.price);
+    }
+
+    function createCardHTML(item){
+      const label = getDisplayPriceLabel(item);
+      const priceHTML = item.soldOut
+        ? `<span class="price sold-out">${label}</span>`
+        : `<span class="price">${label}</span>`;
+      const soldOutClass = item.soldOut ? " is-sold-out" : "";
+      const cardText = item.shortDescription || item.description;
+
+      return `
+        <article class="product-card${soldOutClass}">
+          <div class="product-image">
+            <img src="${item.image}" alt="${item.name}" style="object-position:${item.position}">
           </div>
-          <button type="button" class="add-to-cart-btn" id="add-item-btn">Adicionar ao Carrinho</button>
-        `;
+          <div class="product-info">
+            <h3>${item.name}</h3>
+            <p>${cardText}</p>
+            <div class="product-bottom">
+              ${priceHTML}
+              <button class="detail-btn" type="button" data-product="${item.id}">ver detalhes</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
 
-        modal.classList.add('active');
+    function renderCatalogs(){
+      dom.productGrid.innerHTML = PRODUCTS.map(createCardHTML).join("");
+      dom.plantGrid.innerHTML = PLANTS.map(createCardHTML).join("");
+    }
 
-        document.getElementById('add-item-btn')?.addEventListener('click', () => {
-          const selectedVar = document.querySelector('input[name="p-var"]:checked');
-          if (selectedVar) {
-            const varIdx = parseInt(selectedVar.value);
-            const variant = prod.variants[varIdx];
-            addToCart(prod.name, variant.name, variant.price);
-            modal.classList.remove('active');
-          }
+    function saveCart(){
+      localStorage.setItem("thigre_cart", JSON.stringify(cart));
+    }
+
+    function cartCount(){
+      return cart.reduce((sum, item) => sum + item.qty, 0);
+    }
+
+    function cartTotal(){
+      return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+    }
+
+    function renderCart(){
+      const count = cartCount();
+      const totalFormatted = money(cartTotal());
+      dom.cartCount.textContent = count;
+      dom.cartTrigger.classList.toggle("has-items", count > 0);
+
+      if(!cart.length){
+        dom.cartItems.innerHTML = '<div class="empty-cart">Seu carrinho está vazio.</div>';
+        dom.pageCartEmpty.style.display = "block";
+        dom.pageCartContent.style.display = "none";
+      } else {
+        const rowsHTML = cart.map(item => `
+          <div class="cart-row">
+            <div>
+              <strong>${item.name}</strong>
+              <small>${item.qty} × ${money(item.price)}</small>
+            </div>
+            <button class="remove-item" type="button" data-remove="${item.cartKey}">remover</button>
+          </div>
+        `).join("");
+
+        dom.cartItems.innerHTML = rowsHTML;
+        dom.pageCartItems.innerHTML = rowsHTML;
+        dom.pageCartEmpty.style.display = "none";
+        dom.pageCartContent.style.display = "grid";
+      }
+
+      dom.cartTotal.textContent = totalFormatted;
+      dom.pageCartTotal.textContent = totalFormatted;
+      saveCart();
+    }
+
+    function setCartOpen(isOpen){
+      dom.cartPanel.classList.toggle("open", isOpen);
+      dom.cartTrigger.setAttribute("aria-expanded", String(isOpen));
+    }
+    const openCart = () => setCartOpen(true);
+    const closeCart = () => setCartOpen(false);
+    const toggleCart = () => setCartOpen(!dom.cartPanel.classList.contains("open"));
+
+    function setModalPhoto(imgSrc, pos, isSoldOut){
+      dom.modalPhoto.style.backgroundImage = `url("${imgSrc}")`;
+      dom.modalPhoto.style.backgroundPosition = pos || "center";
+      dom.modalPhoto.classList.toggle("is-sold-out", Boolean(isSoldOut));
+    }
+
+    function applyModalMedia(product, variant){
+      const img = (variant && variant.image) || product.image || DEFAULT_MODAL_PHOTO;
+      const pos = (variant && variant.position) || product.position || "center";
+      setModalPhoto(img, pos, product.soldOut);
+
+      const thumbsEl = dom.modalThumbs;
+      const gallery = (variant && variant.gallery) || product.gallery || [];
+      if(gallery.length > 1){
+        thumbsEl.classList.add("has-thumbs");
+        thumbsEl.innerHTML = gallery.map((src, i) => `
+          <button type="button" class="modal-thumb ${i === 0 ? "active" : ""}" data-thumb-src="${src}" aria-label="Ver imagem ${i + 1}">
+            <img src="${src}" alt="${product.name} ${i + 1}">
+          </button>
+        `).join("");
+      } else {
+        thumbsEl.classList.remove("has-thumbs");
+        thumbsEl.innerHTML = "";
+      }
+    }
+
+    function renderModalVariants(product){
+      const container = dom.modalVariantsContainer;
+      const list = dom.modalVariants;
+      const specRow = dom.modalSpecRow;
+
+      if(product.variants && product.variants.length){
+        specRow.style.display = "none";
+        container.style.display = "block";
+        list.innerHTML = product.variants.map((v, idx) => `
+          <button type="button" class="variant-option ${idx === 0 ? "active" : ""}" data-variant-id="${v.id}">
+            <span>${v.label}</span>
+            <span>${money(v.price)}</span>
+          </button>
+        `).join("");
+        selectedVariant = product.variants[0];
+        dom.modalPrice.textContent = money(selectedVariant.price);
+        applyModalMedia(product, selectedVariant);
+      } else {
+        specRow.style.display = "block";
+        container.style.display = "none";
+        list.innerHTML = "";
+        selectedVariant = null;
+        dom.modalWeight.textContent = product.weight;
+        dom.modalPrice.textContent = product.soldOut ? "Indisponível" : money(product.price);
+        applyModalMedia(product, null);
+      }
+    }
+
+    function openModal(product){
+      selectedProduct = product;
+      dom.modalTitle.textContent = product.name;
+      dom.modalDescription.textContent = product.description;
+
+      renderModalVariants(product);
+
+      dom.modalAdd.disabled = Boolean(product.soldOut);
+      dom.modalAdd.textContent = product.soldOut ? "Produto indisponível" : "Adicionar ao carrinho";
+
+      dom.modalBackdrop.classList.add("open");
+      dom.modalBackdrop.setAttribute("aria-hidden","false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal(){
+      dom.modalBackdrop.classList.remove("open");
+      dom.modalBackdrop.setAttribute("aria-hidden","true");
+      document.body.style.overflow = "";
+      selectedProduct = null;
+      selectedVariant = null;
+    }
+
+    function addToCart(product, variant){
+      if(product.soldOut) return;
+      const cartKey = variant ? `${product.id}-${variant.id}` : product.id;
+      const displayName = variant ? `${product.name} (${variant.label})` : product.name;
+      const unitPrice = variant ? variant.price : product.price;
+
+      const existing = cart.find(item => item.cartKey === cartKey);
+      if(existing){
+        existing.qty += 1;
+      } else {
+        cart.push({
+          cartKey,
+          id: product.id,
+          name: displayName,
+          price: unitPrice,
+          qty: 1
         });
       }
+      renderCart();
+      showToast(`${displayName} adicionado ao carrinho.`);
+    }
 
-      document.querySelectorAll('.open-modal-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const key = btn.getAttribute('data-product');
-          openProductModal(key);
-        });
+    function showToast(message){
+      const toast = dom.toast;
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    function formatWhatsapp(value){
+      return value.replace(/\D/g,"");
+    }
+
+    function formatCep(value){
+      const digits = value.replace(/\D/g,"").slice(0,8);
+      return digits.length > 5 ? digits.slice(0,5) + "-" + digits.slice(5) : digits;
+    }
+
+    function validateCheckoutForm(form){
+      const inputs = form.querySelectorAll("input");
+      const name = inputs[0];
+      const whatsapp = inputs[1];
+      const cep = inputs[2];
+
+      let valid = true;
+
+      const nameOk = name.value.trim().length >= 2;
+      const whatsappOk = formatWhatsapp(whatsapp.value).length >= 10;
+      const cepOk = cep.value.replace(/\D/g,"").length === 8;
+
+      [
+        [name, form.querySelector('[data-error="name"]'), nameOk],
+        [whatsapp, form.querySelector('[data-error="whatsapp"]'), whatsappOk],
+        [cep, form.querySelector('[data-error="cep"]'), cepOk]
+      ].forEach(([input,error,ok]) => {
+        input.classList.toggle("invalid", !ok);
+        error.style.display = ok ? "none" : "block";
+        if(!ok) valid = false;
       });
 
-      function updateCarousel() {
-        track.style.transform = `translateX(-${currentSlide * 100}%)`;
-        document.querySelectorAll('.carousel-dots .dot').forEach((dot, idx) => {
-          dot.classList.toggle('active', idx === currentSlide);
-        });
+      return valid ? {
+        name: name.value.trim(),
+        whatsapp: whatsapp.value.trim(),
+        cep: cep.value.trim()
+      } : null;
+    }
+
+    document.addEventListener("click", (event) => {
+      const detail = event.target.closest("[data-product]");
+      if(detail){
+        const product = ITEMS_BY_ID[detail.dataset.product];
+        if(product) openModal(product);
+        return;
       }
 
-      document.getElementById('carousel-prev').addEventListener('click', () => {
-        currentSlide = (currentSlide > 0) ? currentSlide - 1 : 2;
-        updateCarousel();
-      });
-
-      document.getElementById('carousel-next').addEventListener('click', () => {
-        currentSlide = (currentSlide < 2) ? currentSlide + 1 : 0;
-        updateCarousel();
-      });
-
-      dotsContainer.addEventListener('click', (e) => {
-        if (e.target.classList.contains('dot')) {
-          currentSlide = parseInt(e.target.getAttribute('data-index'));
-          updateCarousel();
+      const variantBtn = event.target.closest("[data-variant-id]");
+      if(variantBtn && selectedProduct && selectedProduct.variants){
+        const found = selectedProduct.variants.find(v => v.id === variantBtn.dataset.variantId);
+        if(found){
+          selectedVariant = found;
+          dom.modalVariants.querySelectorAll(".variant-option").forEach(btn => btn.classList.toggle("active", btn === variantBtn));
+          dom.modalPrice.textContent = money(found.price);
+          applyModalMedia(selectedProduct, found);
         }
-      });
-
-      closeModalBtn.addEventListener('click', () => modal.classList.remove('active'));
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) modal.classList.remove('active');
-      });
-
-      // Gestão do Carrinho
-      function addToCart(pName, vName, price) {
-        const existing = cart.find(i => i.pName === pName && i.vName === vName);
-        if (existing) {
-          existing.qty++;
-        } else {
-          cart.push({ pName, vName, price, qty: 1 });
-        }
-        updateCartUI();
+        return;
       }
 
-      function updateCartUI() {
-        const cartContentArea = document.getElementById('cart-content-area');
-        const footerCount = document.getElementById('footer-cart-count');
-
-        let total = 0;
-        let count = 0;
-
-        if (cart.length === 0) {
-          cartContentArea.innerHTML = `
-            <div class="cart-empty-state">
-              <svg class="cart-empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
-              </svg>
-              <p class="cart-empty-title">Seu carrinho está vazio</p>
-              <p class="cart-empty-sub">Adicione seus produtos acima</p>
-            </div>
-          `;
-          footerCount.innerText = "0";
-        } else {
-          let itemsHTML = cart.map((item, idx) => {
-            total += item.price * item.qty;
-            count += item.qty;
-            return `
-              <div class="cart-item">
-                <div class="cart-item-info">
-                  <strong>${item.pName}</strong><br>
-                  <small>${item.vName} (x${item.qty})</small>
-                </div>
-                <div style="display:flex; align-items:center;">
-                  <span>R$ ${(item.price * item.qty).toFixed(2).replace('.', ',')}</span>
-                  <button type="button" onclick="removeFromCart(${idx})" title="Remover item">&times;</button>
-                </div>
-              </div>
-            `;
-          }).join('');
-
-          cartContentArea.innerHTML = `
-            <div class="cart-items-list">
-              ${itemsHTML}
-            </div>
-            <div class="cart-total-row">
-              <span>Total:</span>
-              <strong>R$ ${total.toFixed(2).replace('.', ',')}</strong>
-            </div>
-            
-            <div class="checkout-form">
-              <h5>Ao finalizar sua seleção, direcionamos seu pedido para um representante local concluir tudo com você pelo WhatsApp</h5>
-              <input type="text" id="cust-name" placeholder="Seu Nome" required />
-              <input type="tel" id="cust-phone" placeholder="Seu WhatsApp" required />
-              <input type="text" id="cust-cep" placeholder="CEP para entrega" required />
-              <button type="button" id="btn-checkout" class="checkout-submit-btn">Combinar Entrega no WhatsApp</button>
-            </div>
-          `;
-
-          footerCount.innerText = count;
-
-          document.getElementById('btn-checkout').addEventListener('click', handleCheckout);
-        }
+      const thumbBtn = event.target.closest("[data-thumb-src]");
+      if(thumbBtn && selectedProduct){
+        dom.modalThumbs.querySelectorAll(".modal-thumb").forEach(btn => btn.classList.toggle("active", btn === thumbBtn));
+        setModalPhoto(thumbBtn.dataset.thumbSrc, "center", selectedProduct.soldOut);
+        return;
       }
 
-      function handleCheckout() {
-        const name = document.getElementById('cust-name').value.trim();
-        const phone = document.getElementById('cust-phone').value.trim();
-        const cep = document.getElementById('cust-cep').value.trim();
+      const remove = event.target.closest("[data-remove]");
+      if(remove){
+        cart = cart.filter(item => item.cartKey !== remove.dataset.remove);
+        renderCart();
+      }
+    });
 
-        if (!name || !phone || !cep) {
-          alert('Por favor, preencha seu nome, WhatsApp e CEP.');
+    dom.cartTrigger.addEventListener("click", (event) => {
+      event.stopPropagation();
+      toggleCart();
+    });
+
+    $("#footerCart").addEventListener("click", () => {
+      openCart();
+      window.scrollTo({top:0, behavior:"smooth"});
+    });
+
+    dom.cartPanel.addEventListener("click", event => event.stopPropagation());
+
+    document.addEventListener("click", () => closeCart());
+
+    $("#modalClose").addEventListener("click", closeModal);
+    dom.modalBackdrop.addEventListener("click", (event) => {
+      if(event.target === dom.modalBackdrop) closeModal();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if(event.key === "Escape"){
+        closeModal();
+        closeCart();
+      }
+    });
+
+    dom.modalAdd.addEventListener("click", () => {
+      if(selectedProduct && !selectedProduct.soldOut){
+        addToCart(selectedProduct, selectedVariant);
+        closeModal();
+        openCart();
+      }
+    });
+
+    $$('input[autocomplete="postal-code"]').forEach(input => {
+      input.addEventListener("input", event => {
+        event.target.value = formatCep(event.target.value);
+      });
+    });
+
+    $$("[data-checkout-form]").forEach(form => {
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if(!cart.length){
+          showToast("Adicione pelo menos um produto ao carrinho.");
           return;
         }
+        const customer = validateCheckoutForm(form);
+        if(!customer) return;
 
-        let summary = cart.map(i => `- ${i.pName} (${i.vName}) x${i.qty}: R$ ${(i.price * i.qty).toFixed(2).replace('.', ',')}`).join('\n');
-        let totalVal = cart.reduce((acc, i) => acc + (i.price * i.qty), 0).toFixed(2).replace('.', ',');
+        const lines = cart.map(item => `• ${item.name} — ${item.qty} x ${money(item.price)}`);
+        const message = [
+          "Olá! Quero combinar a entrega do meu pedido Thigre.",
+          "",
+          `Nome: ${customer.name}`,
+          `WhatsApp: ${customer.whatsapp}`,
+          `CEP para entrega: ${customer.cep}`,
+          "",
+          "Pedido:",
+          ...lines,
+          "",
+          `Total: ${money(cartTotal())}`
+        ].join("\n");
 
-        let msg = `Olá!\n\nGostaria de consultar o estoque e combinar a entrega dos seguintes itens:\n\n${summary}\n\nTotal: R$ ${totalVal}\n\nCliente: ${name}\nContato: ${phone}\nCEP: ${cep}`;
-
-        let waUrl = `https://wa.me/5573999664477?text=${encodeURIComponent(msg)}`;
-        window.open(waUrl, '_blank');
-      }
-
-      window.removeFromCart = function(index) {
-        cart.splice(index, 1);
-        updateCartUI();
-      };
-
-      // Funcionalidade de Compartilhamento no Rodapé
-      const shareBtn = document.getElementById('share-btn');
-      if (shareBtn) {
-        shareBtn.addEventListener('click', async () => {
-          if (navigator.share) {
-            try {
-              await navigator.share({
-                title: 'thigre — Cultura do Cacau',
-                text: 'Cacau em sua forma mais pura, íntegra e ancestral.',
-                url: window.location.href,
-              });
-            } catch (err) {
-              console.log('Compartilhamento cancelado ou não suportado:', err);
-            }
-          } else {
-            navigator.clipboard.writeText(window.location.href);
-            alert('Link do site copiado para a área de transferência!');
-          }
-        });
-      }
-
-      document.getElementById('footer-cart-btn').addEventListener('click', () => {
-        const lojaBtn = document.getElementById('loja-btn');
-        lojaBtn.setAttribute('aria-expanded', 'true');
-        document.querySelector('.cart-summary-box').scrollIntoView({ behavior: 'smooth' });
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
       });
-
-      updateCartUI();
     });
-  </script>
 
+    // Inicialização
+    renderCatalogs();
+    renderCart();
+  </script>
 </body>
 </html>
