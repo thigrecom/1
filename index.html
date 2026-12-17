@@ -844,6 +844,7 @@
   <div class="toast" id="toast" role="status"></div>
 
   <script>
+    const CACAU_BARRA_GALLERY = ["imagem_3/cacau100_3.jpeg", "imagem_3/cacau100.jpg"];
     const NIBS_BASE_TEXT = "Pequenos pedaços crocantes feitos apenas com amêndoas de cacau torradas e descascadas — o chocolate na sua forma mais pura e sem açúcar.";
     const NIBS_GALLERY = ["imagem_3/nibs1.png", "imagem_3/nibs3.png", "imagem_3/nibs.jpeg"];
     const INFUSAO_GALLERY = ["imagem_3/casca.jpeg", "imagem_3/casca2.jpg"];
@@ -853,18 +854,38 @@
 
     const PRODUCTS = [
       {
-        id: "cacau-100",
+        id: "cacau-em-barra",
         category: "loja",
-        name: "Cacau 100%",
-        price: 89.5,
-        priceLabel: "R$ 89,50",
-        weight: "300g",
-        shortDescription: "Cacau 100% puro em barras ou blocos, sem açúcar ou aditivos, para bebidas quentes e receitas.",
-        description: "Cacau 100% puro em barras ou blocos, cultivado em Maraú, sem adição de açúcar ou outros ingredientes (tem sabor intenso e amargo, diferente do chocolate ao leite). Como usar: derreta cerca de 15g em 300ml de água ou leite quente para fazer uma bebida cremosa, ou rale por cima de frutas, iogurtes, mingaus e sobremesas.",
+        name: "Cacau em Barra",
+        price: 59,
+        priceLabel: "a partir de R$ 59,00",
+        weight: "200g ou 300g",
+        shortDescription: "Cacau e chocolate puro em barras ou blocos artesanais, para degustação, bebidas quentes e receitas.",
+        description: "Cacau 100% Puro. Sem adição de açúcar ou outros ingredientes, em barras ou blocos/corte. Possui sabor intenso e naturalmente amargo, ideal para preparos culinários, bebidas e rituais. Como usar: derreta cerca de 15g em 300ml de água ou leite quente para fazer uma bebida cremosa, ou rale por cima de frutas, iogurtes, mingaus e sobremesas.",
         image: "imagem_3/cacau100_3.jpeg",
-        gallery: ["imagem_3/cacau100_3.jpeg", "imagem_3/cacau100.jpg"],
+        gallery: CACAU_BARRA_GALLERY,
         position: "center",
-        soldOut: false
+        soldOut: false,
+        variants: [
+          {
+            id: "cacau-100-300g",
+            label: "Cacau 100% Puro — 300g",
+            price: 99.9,
+            description: "Cacau 100% Puro. Sem adição de açúcar ou outros ingredientes, em barras ou blocos/corte. Possui sabor intenso e naturalmente amargo, ideal para preparos culinários, bebidas e rituais. Como usar: derreta cerca de 15g em 300ml de água ou leite quente para fazer uma bebida cremosa, ou rale por cima de frutas, iogurtes, mingaus e sobremesas.",
+            image: "imagem_3/cacau100_3.jpeg",
+            gallery: CACAU_BARRA_GALLERY,
+            position: "center"
+          },
+          {
+            id: "tabuleiro-70-200g",
+            label: "Tabuleiro Cacau 70% — 200g",
+            price: 59,
+            description: "Chocolate 70% Cacau. Feito apenas com cacau e açúcar demerara. Em formato rústico de bloco com corte manual (pedaços cortados e lascas), perfeito para comer puro ou usar em receitas. Derretimento cremoso e macio. Como usar: consuma em pedaços ao longo do dia, harmonize com cafés e vinhos ou pique para finalizar bolos, cookies e ganaches.",
+            image: "imagem_3/cacau100_3.jpeg",
+            gallery: CACAU_BARRA_GALLERY,
+            position: "center"
+          }
+        ]
       },
       {
         id: "nibs-100",
@@ -1223,6 +1244,7 @@
           </button>
         `).join("");
         selectedVariant = product.variants[0];
+        dom.modalDescription.textContent = selectedVariant.description || product.description;
         dom.modalPrice.textContent = money(selectedVariant.price);
         applyModalMedia(product, selectedVariant);
       } else {
@@ -1230,6 +1252,7 @@
         container.style.display = "none";
         list.innerHTML = "";
         selectedVariant = null;
+        dom.modalDescription.textContent = product.description;
         dom.modalWeight.textContent = product.weight;
         dom.modalPrice.textContent = product.soldOut ? "Indisponível" : money(product.price);
         applyModalMedia(product, null);
@@ -1341,6 +1364,7 @@
         if(found){
           selectedVariant = found;
           dom.modalVariants.querySelectorAll(".variant-option").forEach(btn => btn.classList.toggle("active", btn === variantBtn));
+          dom.modalDescription.textContent = found.description || selectedProduct.description;
           dom.modalPrice.textContent = money(found.price);
           applyModalMedia(selectedProduct, found);
         }
